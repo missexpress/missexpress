@@ -69,6 +69,15 @@ const easeBack = t => { const c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) +
 const rand = (a, b) => a + Math.random() * (b - a);
 
 /* ---------- tamaño: todo se escala según la pantalla (vertical u horizontal) ---------- */
+// El brillo de neón (shadowBlur) es lo más caro de dibujar en un teléfono. Para que la página no se trabe:
+// - los halos se pintan en un lienzo aparte a menor resolución (son difusos, se ven igual) y se pegan de una vez;
+// - el fondo no cambia, así que se pinta una sola vez y en cada cuadro solo se copia.
+const HALO_K = .5;                                   // resolución del lienzo de halos respecto a la pantalla
+const halo = document.createElement('canvas'), hctx = halo.getContext('2d');
+const fondo = document.createElement('canvas'), fctx = fondo.getContext('2d');
+let fase = 'nitido', hayHalo = false;                // fase 'halo': se dibujan solo los halos, en hctx
+const lz = () => (fase === 'halo' ? hctx : ctx);
+
 let W, H, CX, CY, R, S, DPR, bokeh = [];
 function medir() {
   const r = lienzo.getBoundingClientRect();
@@ -79,6 +88,11 @@ function medir() {
   R = Math.min(W * 0.36, H * 0.22);   // radio final del logo
   S = R / 175;                         // la maqueta original usaba radio 175
   CX = W / 2; CY = H * 0.44;
+  halo.width = Math.ceil(W * HALO_K); halo.height = Math.ceil(H * HALO_K);
+  hctx.setTransform(HALO_K, 0, 0, HALO_K, 0, 0);
+  fondo.width = lienzo.width; fondo.height = lienzo.height;
+  fctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  pintarFondo();
   bokeh = Array.from({ length: 70 }, () => ({
     x: rand(0, W), y: rand(0, H), r: Math.random() < .12 ? rand(8, 16) * S : rand(1, 3),
     sp: rand(4, 14) * S, ph: rand(0, 6.28)
@@ -121,17 +135,20 @@ function drawParticles() {
 }
 
 /* ---------- fondo ---------- */
-function drawBackground(t) {
-  const g = ctx.createLinearGradient(0, 0, 0, H);
+function pintarFondo() {
+  const g = fctx.createLinearGradient(0, 0, 0, H);
   g.addColorStop(0, C.bgTop); g.addColorStop(.55, C.bgMid); g.addColorStop(1, C.floor);
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  fctx.fillStyle = g; fctx.fillRect(0, 0, W, H);
   const floorY = CY + 130 * S;
-  const fl = ctx.createRadialGradient(CX, floorY, 20 * S, CX, floorY, Math.max(W, H) * .8);
+  const fl = fctx.createRadialGradient(CX, floorY, 20 * S, CX, floorY, Math.max(W, H) * .8);
   fl.addColorStop(0, 'rgba(255,255,255,.6)'); fl.addColorStop(1, 'rgba(255,230,235,0)');
-  ctx.fillStyle = fl; ctx.fillRect(0, 0, W, H);
-  const v = ctx.createRadialGradient(CX, CY, 150 * S, CX, CY, Math.max(W, H) * .8);
+  fctx.fillStyle = fl; fctx.fillRect(0, 0, W, H);
+  const v = fctx.createRadialGradient(CX, CY, 150 * S, CX, CY, Math.max(W, H) * .8);
   v.addColorStop(0, 'rgba(232,140,195,0)'); v.addColorStop(1, 'rgba(232,140,195,.28)');
-  ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  fctx.fillStyle = v; fctx.fillRect(0, 0, W, H);
+}
+function drawBackground(t) {
+  ctx.drawImage(fondo, 0, 0, W, H);
   const streakA = 1 - prog(t, 3.5, 4.5);
   if (streakA > 0) {
     ctx.save(); ctx.strokeStyle = `rgba(242,82,200,${.18 * streakA})`; ctx.lineWidth = 1.5;
@@ -143,24 +160,29 @@ function drawBackground(t) {
   }
 }
 
-/* estela con brillo: pocos trazos por cuadro para que vaya fluido en teléfonos */
+/* estela con brillo: pocos trazos por cuadro para que vaya fluido en teléfonos.
+   En la fase 'halo' pinta el halo grande (lienzo de halos); en la nítida, la línea de color y el centro blanco. */
 function glowPath(pts, color, width, alpha = 1) {
   if (pts.length < 2) return;
-  ctx.save(); ctx.globalCompositeOperation = 'source-over'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const esHalo = fase === 'halo', c = lz();
+  if (esHalo) hayHalo = true;
+  c.save(); c.globalCompositeOperation = 'source-over'; c.lineCap = 'round'; c.lineJoin = 'round';
   const parts = 8, n = pts.length;
   for (let pass = 0; pass < 2; pass++) {
-    ctx.shadowColor = color; ctx.shadowBlur = (pass ? 4 : 22) * S * DPR;
-    ctx.strokeStyle = pass ? '#fff' : color; ctx.lineWidth = pass ? width * .35 : width;
+    if (esHalo && pass) break;
+    c.shadowColor = color;
+    c.shadowBlur = pass ? 4 * S * DPR : esHalo ? 22 * S * HALO_K : 0;
+    c.strokeStyle = pass ? '#fff' : color; c.lineWidth = pass ? width * .35 : width;
     for (let j = 0; j < parts; j++) {
       const a = Math.floor(j * (n - 1) / parts), b = Math.floor((j + 1) * (n - 1) / parts);
       if (b <= a) continue;
-      ctx.globalAlpha = alpha * (j + 1) / parts;
-      ctx.beginPath(); ctx.moveTo(pts[a][0], pts[a][1]);
-      for (let i = a + 1; i <= b; i++) ctx.lineTo(pts[i][0], pts[i][1]);
-      ctx.stroke();
+      c.globalAlpha = alpha * (j + 1) / parts;
+      c.beginPath(); c.moveTo(pts[a][0], pts[a][1]);
+      for (let i = a + 1; i <= b; i++) c.lineTo(pts[i][0], pts[i][1]);
+      c.stroke();
     }
   }
-  ctx.restore();
+  c.restore();
 }
 
 /* ---------- escena 1: chispa verde ---------- */
@@ -175,9 +197,10 @@ function drawGreenSpark(t) {
   for (let i = 0; i <= 30; i++) pts.push(sparkPos(Math.max(0, u - .45 + i * .45 / 30)));
   glowPath(pts, C.greenSpark, 6 * S, fade);
   const [x, y] = sparkPos(u);
-  if (t < 1.4) emit(x, y, { count: 4, color: C.greenSpark, speedMin: 30, speedMax: 160, lifeMax: .8 });
-  ctx.save(); ctx.translate(0, 2 * (CY + 130 * S)); ctx.scale(1, -1);
-  glowPath(pts, C.greenSpark, 4 * S, .3 * fade); ctx.restore();
+  if (t < 1.4 && fase === 'nitido') emit(x, y, { count: 4, color: C.greenSpark, speedMin: 30, speedMax: 160, lifeMax: .8 });
+  const c = lz();
+  c.save(); c.translate(0, 2 * (CY + 130 * S)); c.scale(1, -1);
+  glowPath(pts, C.greenSpark, 4 * S, .3 * fade); c.restore();
 }
 
 /* ---------- la silueta del favicon (Figura.webp) en neón rosa ---------- */
@@ -242,6 +265,7 @@ function drawRider(t) {
     });
     glowPath(line, C.pink, (4 - Math.abs(k)) * S, .9);
   }
+  if (fase === 'halo') return;
   const tp = pts[pts.length - 1];
   if (tp) emit(tp[0], tp[1], { count: 5, color: Math.random() < .2 ? C.greenSpark : C.pink, angle: st.rot + Math.PI, spread: 1, speedMin: 40, speedMax: 220, sizeMax: 2.5 });
   drawScooter(st.x, st.y, st.s, st.rot, 1 - prog(t, 4.2, 4.5));
@@ -255,18 +279,21 @@ function drawRider(t) {
 function drawRingAndVortex(t) {
   const ringU = easeInOut(prog(t, 3.2, 4.5)), ringFade = 1 - prog(t, 5.2, 6.2);
   if (ringU > 0 && ringFade > 0) {
-    ctx.save(); ctx.globalCompositeOperation = 'source-over'; ctx.shadowColor = C.pink; ctx.shadowBlur = 22 * S * DPR;
+    const esHalo = fase === 'halo', c = lz();
+    if (esHalo) hayHalo = true;
+    c.save(); c.globalCompositeOperation = 'source-over'; c.shadowColor = C.pink; c.shadowBlur = esHalo ? 22 * S * HALO_K : 0;
     for (let i = 0; i < 3; i++) {
-      ctx.strokeStyle = i ? `rgba(200,90,225,${.55 * ringFade})` : `rgba(242,82,200,${.9 * ringFade})`;
-      ctx.lineWidth = (i ? 2 : 4) * Math.max(S, .7);
+      c.strokeStyle = i ? `rgba(200,90,225,${.55 * ringFade})` : `rgba(242,82,200,${.9 * ringFade})`;
+      c.lineWidth = (i ? 2 : 4) * Math.max(S, .7);
       const r = (185 + i * 14 + Math.sin(t * 6 + i) * 4) * S;
       const start = -Math.PI / 2 + i * .7 + t * (i ? 1.5 : .5);
-      ctx.beginPath(); ctx.ellipse(CX, CY, r, r * .98, 0, start, start + ringU * Math.PI * 2); ctx.stroke();
+      c.beginPath(); c.ellipse(CX, CY, r, r * .98, 0, start, start + ringU * Math.PI * 2); c.stroke();
     }
-    ctx.restore();
+    c.restore();
+    if (esHalo) return;
     if (t < 5) { const a = Math.random() * Math.PI * 2; emit(CX + Math.cos(a) * 180 * S, CY + Math.sin(a) * 178 * S, { count: 2, color: C.pink, star: true, speedMax: 40, sizeMax: 2 }); }
   }
-  if (t > 3.6 && t < 4.5) {
+  if (t > 3.6 && t < 4.5 && fase === 'nitido') {
     for (let i = 0; i < 10; i++) {
       const a = rand(0, Math.PI * 2), r = rand(60, 150) * S;
       emit(CX + Math.cos(a) * r, CY + Math.sin(a) * r, { count: 1, color: C.greenSpark, angle: a + Math.PI * .6, spread: .2, speedMin: 150, speedMax: 300, lifeMax: .4, sizeMax: 1.8, star: false });
@@ -279,7 +306,20 @@ const LOGO = new Image(); LOGO.src = new URL('intro-logo.webp', base).href;
 const IMG = { cx: 539, cy: 519, r: 396, rin: 353, w: 1080, h: 1080 }; // medidas del círculo dentro de Logo.webp
 const VERDE = '#81fb2e';
 const toScreen = (ix, iy) => { const k = R / IMG.r; return [CX + (ix - IMG.cx) * k, CY + (iy - IMG.cy) * k]; };
-function drawLogoImage() { const k = R / IMG.r, [ox, oy] = toScreen(0, 0); ctx.drawImage(LOGO, ox, oy, IMG.w * k, IMG.h * k); }
+// el logo se reduce una sola vez al tamaño de la pantalla: escalar la imagen de 1080 px en cada cuadro es lo más caro
+let logoListo = null;
+function prepararLogo() {
+  const w = IMG.w * R / IMG.r, h = IMG.h * R / IMG.r;
+  if (logoListo && logoListo.w === w && logoListo.dpr === DPR) return;
+  const c = document.createElement('canvas'); c.width = Math.round(w * DPR); c.height = Math.round(h * DPR);
+  const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(LOGO, 0, 0, c.width, c.height);
+  logoListo = { c, w, h, dpr: DPR };
+}
+function drawLogoImage() {
+  prepararLogo();
+  const [ox, oy] = toScreen(0, 0);
+  ctx.drawImage(logoListo.c, ox, oy, logoListo.w, logoListo.h);
+}
 function wipe(y0, y1, x0, x1, u) {
   if (u <= 0) return;
   const xi = lerp(x0, x1, u), [sx0, sy0] = toScreen(x0, y0), [sxi, sy1] = toScreen(xi, y1);
@@ -339,7 +379,12 @@ function drawBokeh(t) {
 }
 
 function render(t, dt) {
-  drawBackground(t); drawGreenSpark(t); drawRingAndVortex(t); drawRider(t);
+  drawBackground(t);
+  // primero todos los halos en su lienzo y se pegan de una vez; encima, las líneas nítidas
+  hctx.clearRect(0, 0, W, H); hayHalo = false;
+  fase = 'halo'; drawGreenSpark(t); drawRingAndVortex(t); drawRider(t);
+  if (hayHalo) ctx.drawImage(halo, 0, 0, W, H);
+  fase = 'nitido'; drawGreenSpark(t); drawRingAndVortex(t); drawRider(t);
   updateParticles(dt); drawBokeh(t); drawLogo(t); drawParticles();
   if (t < .3) { ctx.fillStyle = `rgba(252,242,251,${1 - t / .3})`; ctx.fillRect(0, 0, W, H); }
 }
@@ -584,7 +629,7 @@ function montar() {
   // espera a que carguen las imágenes; si decode() falla o no existe (navegadores viejos), se usa el evento load
   const cargada = i => new Promise(r => { if (i.complete && i.naturalWidth) r(); else { i.onload = r; i.onerror = r; } });
   const lista = i => (i.decode ? i.decode().catch(() => cargada(i)) : cargada(i));
-  const listas = Promise.all([FIG, LOGO].map(lista)).then(() => { try { buildNeon(); } catch { /* sin neón, igual se ve el logo */ } });
+  const listas = Promise.all([FIG, LOGO].map(lista)).then(() => { try { buildNeon(); } catch { /* sin neón, igual se ve el logo */ } if (LOGO.naturalWidth) prepararLogo(); });
   // en el sitio no se hace esperar: si las imágenes no llegan en 4 s, la intro no se muestra
   const plazo = new Promise((_, no) => setTimeout(() => no(new Error('lento')), VISTA ? 15000 : 4000));
   Promise.race([listas, plazo]).then(play, () => (VISTA ? play() : cerrar(0)));
