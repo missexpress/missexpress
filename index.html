@@ -31,25 +31,81 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": "CourierService",
     "name": "Miss Express",
-    "description": "Mensajería, mandados, encomiendas, bodega y logística de última milla en Liberia, Guanacaste.",
-    "url": "https://missexpress.net/",
+    "alternateName": "Miss Express Liberia",
+    "url": "https://missexpress.net",
     "logo": "https://missexpress.net/img/Logo.webp",
-    "image": "https://missexpress.net/img/Opengraph.png",
-    "telephone": "+506 6194-9102",
+    "image": "https://missexpress.net/img/Portada-960.webp",
+    "description": "Mensajería, mandados, encomiendas, almacenamiento en bodega y logística de última milla para personas y empresas en Liberia y todo Guanacaste, Costa Rica.",
+    "telephone": "+506 6194 9102",
     "email": "info@missexpress.net",
-    "address": { "@type": "PostalAddress", "addressLocality": "Liberia", "addressRegion": "Guanacaste", "addressCountry": "CR" },
-    "areaServed": ["Liberia", "Guanacaste", "Santa Cruz", "Nicoya", "Cañas", "La Cruz", "Filadelfia", "El Coco", "Aguas Claras", "Upala", "Playa Hermosa", "Papagayo"],
-    "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "17:00" }],
+    "priceRange": "₡₡",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Liberia",
+      "addressRegion": "Guanacaste",
+      "addressCountry": "CR"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 10.6346,
+      "longitude": -85.4407
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Liberia" },
+      { "@type": "City", "name": "Santa Cruz" },
+      { "@type": "City", "name": "Nicoya" },
+      { "@type": "City", "name": "Cañas" },
+      { "@type": "City", "name": "La Cruz" },
+      { "@type": "City", "name": "Filadelfia" },
+      { "@type": "City", "name": "Playas del Coco" },
+      { "@type": "City", "name": "Aguas Claras" },
+      { "@type": "City", "name": "Upala" },
+      { "@type": "AdministrativeArea", "name": "Guanacaste" }
+    ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "opens": "08:00",
+        "closes": "17:00"
+      }
+    ],
     "sameAs": ["https://www.facebook.com/www.missexpress.net/", "https://www.instagram.com/missexpress_net/"],
-    "makesOffer": [
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mensajería en Liberia" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mandados en Liberia" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Encomiendas en Guanacaste" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Bodega para empresas en Guanacaste" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Logística de última milla en Guanacaste" } }
-    ]
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Servicios de Logística y Mensajería",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Bodega y última milla para empresas en Guanacaste"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Mensajería y mandados a domicilio en Liberia"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Recepción y entrega de encomiendas desde San José y hacia Guanacaste"
+          }
+        }
+      ]
+    }
   }
   </script>
 
