@@ -25,13 +25,13 @@ body{margin:0;font-family:Nunito,sans-serif;background:#FDE8F5;color:#7A0050}
 a{text-decoration:none}
 .mx-nav{position:relative;transition:background .2s,color .2s,box-shadow .2s}
 .mx-nav[aria-current]::after{content:'';position:absolute;left:50%;bottom:3px;width:20px;height:3px;border-radius:2px;background:#76FF03;transform:translateX(-50%)}
-.mx-nav:not([aria-current]):hover,.mx-nav:not([aria-current]):focus-visible{background:#76FF03 !important;color:#A000C8 !important;box-shadow:0 3px 0 #4DB300}
+@media (hover:hover){.mx-nav:not([aria-current]):hover,.mx-nav:not([aria-current]):focus-visible{background:#76FF03 !important;color:#A000C8 !important;box-shadow:0 3px 0 #4DB300}}
 h1,h2,h3,p{margin:0}
 @keyframes brillito{0%,100%{opacity:.35;transform:scale(.6) rotate(0deg)}50%{opacity:1;transform:scale(1.15) rotate(12deg)}}
 .brill{position:absolute;pointer-events:none;animation:2.6s ease-in-out 0s infinite normal none running brillito}
 .pueblo{display:inline-block;background:rgba(160,0,200,.35);border:2px solid #76FF03;color:#76FF03;font-weight:800;font-size:13px;padding:7px 14px;border-radius:50px}
 a[style*="border-radius:50px"]:not(.mx-nav),a[style*="border-radius:50%"]{display:inline-block;transition:transform .2s ease,box-shadow .2s ease}
-a[style*="border-radius:50px"]:not(.mx-nav):hover,a[style*="border-radius:50%"]:hover,a[style*="border-radius:50px"]:not(.mx-nav):focus-visible{transform:scale(1.08)}
+@media (hover:hover){a[style*="border-radius:50px"]:not(.mx-nav):hover,a[style*="border-radius:50%"]:hover,a[style*="border-radius:50px"]:not(.mx-nav):focus-visible{transform:scale(1.08)}}
 a[style*="border-radius:50px"]:not(.mx-nav):active,a[style*="border-radius:50%"]:active{transform:scale(.95)}
 main>:last-child{flex-grow:1}
 /* celular: menú en una sola fila (barra morada), franja y pie compactos */
@@ -49,6 +49,7 @@ h2.lima-legible{padding:12px 28px;border-radius:28px}
 #inicio .fondo-m{display:none}
 @media (max-width:700px){#inicio .fondo-d{display:none}#inicio .fondo-m{display:block}}
 @media (max-width:900px){.cursiva{white-space:nowrap;font-size:min(var(--max),calc((100vw - 112px)/var(--k)))!important}.cursiva span{display:block}.etq{white-space:nowrap;letter-spacing:.15em!important;font-size:min(11px,calc((100vw - 112px)/var(--k)))!important}}
+@media (max-width:700px){a[style*="border-radius:50px"]:not(.mx-nav):not([style*="font-size:13px"]):not([style*="font-size:14px"]){font-size:14px!important;padding:11px 20px!important}}
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/webp" href="/img/favicon.webp">
