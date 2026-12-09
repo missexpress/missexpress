@@ -39,6 +39,8 @@ h1,h2,h3,p,span,a{text-wrap:pretty}
 @media (max-width:700px){.serv2{grid-template-columns:1fr}}
 @media (max-width:1300px){.hero-foto{margin-right:0!important}}
 @media (min-width:1200px){#inicio .hero-col{position:relative;left:-56px;top:-24px}}
+@media (min-width:901px){#inicio .hero-col{flex:0 0 auto!important;max-width:none!important}#inicio .eslogan{white-space:nowrap}#inicio .hero-foto{flex:1 1 380px!important}}
+@media (min-width:901px) and (max-width:1199px){#inicio .eslogan{font-size:44px!important}}
 @media (min-width:901px) and (max-width:1199px){#inicio .hero-col{position:relative;top:-24px}}
 .busca3{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));align-items:center;gap:14px}
 @media (max-width:900px){.busca3{grid-template-columns:repeat(3,minmax(0,1fr))}.busca3>h2{grid-column:1/-1}}
@@ -220,7 +222,7 @@ h2.lima-legible{padding:12px 28px;border-radius:28px}
     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:40px">
       <div class="hero-col" style="flex:0 1 430px;max-width:430px;min-width:0;display:flex;flex-direction:column;gap:24px;align-items:flex-start">
         
-        <p style="font-family:'Pacifico',cursive;font-weight:bold;font-size:58px;line-height:1.15;color:var(--rosa)">Envíos con rostro de mujer</p>
+        <p class="eslogan" style="font-family:'Pacifico',cursive;font-weight:bold;font-size:58px;line-height:1.15;color:var(--rosa)">Envíos con rostro de mujer</p>
         <h1 style="margin:0;padding:8px 14px;width:max-content;box-sizing:border-box;background:#76FF03;border-radius:14px;box-shadow:0 4px 0 #4DB300;line-height:1.35"><span style="display:block;white-space:nowrap;font-size:clamp(8px,2.2vw,12.5px);font-weight:900;color:#A000C8">Mensajería · Mandados · Encomiendas · Almacenamiento · Última milla</span><span style="display:block;white-space:nowrap;font-size:clamp(8px,2.2vw,11px);font-weight:800;color:#5B0078">para personas y empresas en Liberia, Guanacaste</span></h1>
         
       </div>
