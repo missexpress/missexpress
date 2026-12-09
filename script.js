@@ -2,6 +2,11 @@
 // El sitio es HTML + CSS: casi todo funciona sin JavaScript.
 // La CSP no permite JavaScript dentro del HTML (onclick, oninput): lo que haga falta va aquí.
 
+// Direcciones limpias: /empresas.html se muestra como /empresas en la barra (sin recargar)
+if (/\.html$/.test(location.pathname)) {
+  history.replaceState(null, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash);
+}
+
 // Comunidad: buscador y filtros (Todos / Productos / Servicios) del directorio
 (function () {
   var dir = document.getElementById('directorio');

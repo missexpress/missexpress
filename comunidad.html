@@ -6,10 +6,10 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Emprendimientos y servicios en Liberia, Guanacaste | Comunidad Miss Express</title>
 <meta name="description" content="Historias de emprendimientos y servicios de Liberia, Guanacaste. ¿Tenés un negocio u ofrecés un servicio? Contanos y te publicamos gratis.">
-<link rel="canonical" href="https://missexpress.net/comunidad.html">
+<link rel="canonical" href="https://missexpress.net/comunidad">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#FF0090">
-<meta property="og:url" content="https://missexpress.net/comunidad.html">
+<meta property="og:url" content="https://missexpress.net/comunidad">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Emprendimientos y servicios en Liberia, Guanacaste | Comunidad Miss Express">
 <meta property="og:description" content="Historias de emprendimientos y servicios de Liberia, Guanacaste. ¿Tenés un negocio u ofrecés un servicio? Contanos y te publicamos gratis.">
@@ -34,6 +34,8 @@ a[style*="border-radius:50px"]:not(.mx-nav),a[style*="border-radius:50%"]{displa
 a[style*="border-radius:50px"]:not(.mx-nav):hover,a[style*="border-radius:50%"]:hover,a[style*="border-radius:50px"]:not(.mx-nav):focus-visible{transform:scale(1.08)}
 a[style*="border-radius:50px"]:not(.mx-nav):active,a[style*="border-radius:50%"]:active{transform:scale(.95)}
 main>:last-child{flex-grow:1}
+/* celular: menú en una sola fila (barra morada), franja y pie compactos */
+@media (max-width:700px){header.hdr{padding:10px 12px 0!important;justify-content:center!important;gap:10px!important}header.hdr .hdr-logo{width:60px!important;height:60px!important}header.hdr .hdr-nav{flex:1 0 100%;flex-wrap:nowrap!important;justify-content:space-between;gap:0!important;margin:0 -12px;padding:0 8px;background:#A000C8}header.hdr .hdr-nav a{font-size:12px!important;padding:13px 5px!important;white-space:nowrap}.franja{font-size:12px!important;padding:8px 12px!important}footer#contacto>div{justify-content:center!important;padding:18px 16px!important}footer#contacto>div>div:first-child{justify-content:center!important;text-align:center;gap:12px 28px!important}footer#contacto>div>div:first-child>a{align-items:center}}
 h1,h2,h3,p,span,a{text-wrap:pretty}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media (min-width:901px){#comunidad .sol{right:auto!important;left:calc(50% + 210px)}#comunidad .arbol-d{right:6%!important}}
@@ -92,10 +94,10 @@ h2.lima-legible{padding:12px 28px;border-radius:28px}
   <a href="/" style="display:flex;align-items:center;gap:10px"><div class="hdr-logo" style="width:88px;height:88px;border-radius:50%;overflow:hidden;position:relative;flex-shrink:0"><img src="img/Logo.webp" alt="Miss Express" width="154" height="154" style="position:absolute;width:137.4%;height:auto;max-width:none;left:-18.7%;top:-16.2%;display:block"></div></a>
   <nav class="hdr-nav" aria-label="Principal" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">
     <a class="mx-nav" href="/" style="color:#76FF03;font-size:13px;font-weight:800;padding:10px 18px;border-radius:50px">Inicio</a>
-    <a class="mx-nav" href="empresas.html" style="color:#76FF03;font-size:13px;font-weight:800;padding:10px 18px;border-radius:50px">Empresas</a>
-    <a class="mx-nav" href="expresistas.html" style="color:#76FF03;font-size:13px;font-weight:800;padding:10px 18px;border-radius:50px">Expresistas</a>
-    <a class="mx-nav" href="comunidad.html" aria-current="page" style="color:#76FF03;font-size:13px;font-weight:900;padding:10px 18px;border-radius:50px">Comunidad</a>
-    <a class="mx-nav" href="app.html" style="color:#76FF03;font-size:13px;font-weight:800;padding:10px 18px;border-radius:50px">Nuestra app</a>
+    <a class="mx-nav" href="empresas" style="color:#76FF03;font-size:13px;font-weight:800;padding:10px 18px;border-radius:50px">Empresas</a>
+    <a class="mx-nav" href="expresistas" style="color:#76FF03;font-size:13px;font-weight:800;padding:10px 18px;border-radius:50px">Expresistas</a>
+    <a class="mx-nav" href="comunidad" aria-current="page" style="color:#76FF03;font-size:13px;font-weight:900;padding:10px 18px;border-radius:50px">Comunidad</a>
+    <a class="mx-nav" href="app" style="color:#76FF03;font-size:13px;font-weight:800;padding:10px 18px;border-radius:50px">Nuestra app</a>
   </nav>
 </header>
 <main style="flex:1 0 auto;display:flex;flex-direction:column">
