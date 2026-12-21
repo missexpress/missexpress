@@ -3,27 +3,31 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://missexpress.net/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://missexpress.net/img/Portada-960.webp</image:loc></image:image>
     <image:image><image:loc>https://missexpress.net/img/Logo.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://missexpress.net/horarios-buses-liberia</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
     <loc>https://missexpress.net/empresas</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://missexpress.net/img/bodega-960.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://missexpress.net/expresistas</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://missexpress.net/img/expresista-moto-340.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://missexpress.net/comunidad</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://missexpress.net/app</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://missexpress.net/img/Anuncio-960.webp</image:loc></image:image>
   </url>
 </urlset>
