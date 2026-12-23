@@ -95,6 +95,21 @@
   zona.querySelector('.volver').addEventListener('click', function () { ir(document.querySelector('.b-hero')); });
   if (APP_ENCOMIENDAS) document.querySelector('[data-enc]').href = APP_ENCOMIENDAS;
   addEventListener('hashchange', desdeEnlace);
+
+  // Fichas con QR: si la persona entró por ?utm_campaign=..., el WhatsApp dice de qué ficha viene
+  var lugares = { 'parada-bk': 'Parada BK', 'terminal-municipal': 'Terminal Municipal', 'pulmitan': 'Terminal Pulmitan', 'rosmon': 'Rosmon' };
+  var lugar = lugares[new URLSearchParams(location.search).get('utm_campaign')];
+  if (lugar) {
+    document.addEventListener('click', function (e) {
+      var boton = e.target.closest('a[href*="wa.me"]');
+      if (!boton || boton.href.indexOf('Ficha') !== -1) return;
+      var url = new URL(boton.href);
+      var texto = url.searchParams.get('text') || 'Hola, vi su ficha.';
+      // %20 y no +, que WhatsApp no siempre lee como espacio
+      boton.href = 'https://wa.me' + url.pathname + '?text=' + encodeURIComponent(texto + ' (Ficha: ' + lugar + ')');
+    }, true);
+  }
+
   desdeEnlace();
   setInterval(function () { var r = zona.querySelector('.ruta.ver'); if (r) pintar(r); }, 30000);
 })();
